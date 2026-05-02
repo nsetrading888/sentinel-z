@@ -1,0 +1,62 @@
+version: '3.9'
+
+services:
+  # ── Main Bot ───────────────────────────────────────────────────
+  sentinel-bot:
+    build: .
+    container_name: sentinel_bot
+    restart: always
+    volumes:
+      - ./.env:/app/.env
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./strategies:/app/strategies
+    environment:
+      - ENV=production
+    ports:
+      - "5000:5000"    # Webhook server
+    networks:
+      - sentinel_net
+    depends_on:
+      - redis
+    command: python main.py
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ── Dashboard GUI ─────────────────────────────────────────────
+  sentinel-gui:
+    build: .
+    container_name: sentinel_gui
+    restart: always
+    volumes:
+      - ./.env:/app/.env
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "8501:8501"    # Streamlit
+    networks:
+      - sentinel_net
+    command: streamlit run gui/dashboard.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+
+  # ── Redis (for state caching) ──────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: sentinel_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - sentinel_net
+
+volumes:
+  redis_data:
+
+networks:
+  sentinel_net:
+    driver: bridge

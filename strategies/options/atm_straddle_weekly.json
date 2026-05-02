@@ -1,0 +1,38 @@
+{
+  "name": "atm_straddle_weekly_expiry",
+  "description": "Sell ATM straddle on Monday, buy back on Thursday 2PM. Theta decay capture strategy.",
+  "version": "1.0",
+  "category": "options",
+  "action": "SELL",
+  "type": "STRADDLE",
+  "conditions": [
+    {
+      "indicator": "iv_rank",
+      "op": ">",
+      "value": 65,
+      "comment": "IV must be reasonably elevated for premium to be worth selling"
+    },
+    {
+      "indicator": "VIX",
+      "op": "<",
+      "value": 18,
+      "comment": "Don't sell in high VIX environment"
+    }
+  ],
+  "logic": "AND",
+  "entry_day": "Monday",
+  "entry_time": "10:00",
+  "exit_day": "Thursday",
+  "exit_time": "14:00",
+  "sl_type": "PREMIUM_PCT",
+  "sl_pct": 30,
+  "target_pct": 60,
+  "hedge": {
+    "required": true,
+    "type": "OTM_STRANGLE",
+    "width_pct": 3.0,
+    "comment": "Buy OTM strangle 3% away to cap max loss"
+  },
+  "suitable_for": ["NIFTY", "BANKNIFTY"],
+  "notes": "After 2PM Thursday, accelerate profit-taking due to Gamma risk. Never hold to expiry without hedge."
+}

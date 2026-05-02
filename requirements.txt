@@ -1,0 +1,48 @@
+# Sentinel-X Requirements (fixed — fyers removed, aiohttp conflict resolved)
+
+# Core async
+aiohttp>=3.9.0
+aiohttp-retry>=2.9.1
+asyncio
+
+# Angel One broker
+smartapi-python
+
+# Web framework
+fastapi
+uvicorn
+websockets
+starlette
+
+# Data
+pandas
+numpy
+pandas-ta
+
+# Database
+sqlalchemy
+aiosqlite
+
+# Config
+python-dotenv
+pydantic
+pydantic-settings
+
+# Alerts
+requests
+twilio
+
+# Logging
+loguru
+
+# Time/timezone
+pytz
+python-dateutil
+
+# Backtest data
+yfinance
+
+# Utils
+httpx
+tenacity
+APScheduler

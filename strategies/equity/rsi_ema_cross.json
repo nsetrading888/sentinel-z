@@ -1,0 +1,35 @@
+{
+  "name": "rsi_ema_cross_intraday",
+  "description": "RSI + EMA 9/21 crossover for intraday momentum trades on Nifty/BankNifty",
+  "version": "1.0",
+  "category": "equity",
+  "action": "BUY",
+  "conditions": [
+    {
+      "indicator": "RSI_14",
+      "op": ">",
+      "value": 55,
+      "comment": "RSI above momentum threshold"
+    },
+    {
+      "indicator": "EMA_9",
+      "op": "cross_above",
+      "indicator2": "EMA_21",
+      "comment": "Fast EMA crosses above slow EMA"
+    },
+    {
+      "indicator": "close",
+      "op": ">",
+      "indicator2": "VWAP_D",
+      "comment": "Price above VWAP"
+    }
+  ],
+  "logic": "AND",
+  "sl_type": "ATR",
+  "sl_atr_mult": 1.5,
+  "target_rr": 3.0,
+  "timeframe": "5m",
+  "suitable_for": ["NIFTY", "BANKNIFTY", "FINNIFTY"],
+  "vix_range": [12, 22],
+  "notes": "Works best during trending sessions. Avoid around major news events."
+}

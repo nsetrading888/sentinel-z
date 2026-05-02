@@ -1,0 +1,48 @@
+{
+  "name": "bull_call_spread_breakout",
+  "description": "Buy ATM CE + Sell OTM CE when breakout is confirmed. Limited risk, defined reward.",
+  "version": "1.0",
+  "category": "spreads",
+  "action": "BUY_SPREAD",
+  "legs": [
+    {
+      "side": "BUY",
+      "option_type": "CE",
+      "strike_offset": 0,
+      "comment": "Buy ATM Call"
+    },
+    {
+      "side": "SELL",
+      "option_type": "CE",
+      "strike_offset": 100,
+      "comment": "Sell OTM Call 100 points away (for Nifty)"
+    }
+  ],
+  "conditions": [
+    {
+      "indicator": "ADX_14",
+      "op": ">",
+      "value": 25,
+      "comment": "Strong directional trend required"
+    },
+    {
+      "indicator": "close",
+      "op": ">",
+      "indicator2": "EMA_50",
+      "comment": "Price above 50 EMA"
+    },
+    {
+      "indicator": "RSI_14",
+      "op": ">",
+      "value": 55
+    }
+  ],
+  "logic": "AND",
+  "max_premium_paid": 150,
+  "target_pct": 70,
+  "sl_type": "PREMIUM_PCT",
+  "sl_pct": 50,
+  "suitable_for": ["NIFTY", "BANKNIFTY"],
+  "vix_range": [12, 25],
+  "notes": "Best used when IV is moderate (40-70 rank). Loses less to theta vs naked long options."
+}

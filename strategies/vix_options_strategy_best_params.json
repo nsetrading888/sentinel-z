@@ -1,0 +1,8 @@
+{
+  "strategy": "vix_options_strategy",
+  "params": {
+    "min_adx_filter": 18,
+    "min_confidence": 0.55
+  },
+  "updated": "2026-04-25T08:27:52.301975"
+}
